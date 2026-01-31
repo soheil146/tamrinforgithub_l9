@@ -1,0 +1,17 @@
+name: Sum Two Numbers Action
+
+inputs:
+  number1:
+    description: "First number"
+    required: true
+  number2:
+    description: "Second number"
+    required: true
+
+outputs:
+  result:
+    description: "Sum of two numbers"
+
+runs:
+  using: "node20"
+  main: "main.js"

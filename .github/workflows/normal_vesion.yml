@@ -1,0 +1,23 @@
+name: Test Sum Action
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  test_sum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: use sum action
+        id: sum_action
+        uses: ./.github/actions/js_actions
+        with:
+          number1: "10"
+          number2: "20"
+
+      - name: print result
+        run: |
+          echo "SUM = ${{ steps.sum_action.outputs.result }}"
